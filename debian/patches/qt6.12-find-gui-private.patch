@@ -1,0 +1,19 @@
+Description: Find Qt6GuiPrivate explicitly for Qt 6.12
+Qt 6.12 no longer exposes Qt::GuiPrivate through the public Qt6Gui package.
+Find the split private package explicitly.
+Forwarded: not-needed
+Author: lichenggang <lichenggang@uniontech.com>
+Last-Update: 2026-12-15
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 963bd59..db7c803 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,6 +44,7 @@ ecm_setup_version(PROJECT
+ ################# now find all used packages #################
+ 
+ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED NO_MODULE COMPONENTS Quick Gui Qml Svg QuickControls2 DBus)
++find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
+ 
+ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED
+     COMPONENTS
